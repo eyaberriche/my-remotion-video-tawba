@@ -1,0 +1,573 @@
+EDIT THE EXISTING UMRAH VIDEO GENERATION SETUP.
+
+IMPORTANT:
+Do NOT redesign the whole project.
+Do NOT create unnecessary architecture, folders, configuration files or complex systems.
+
+First understand the existing project and preserve its current:
+
+* visual identity
+* colors
+* typography
+* illustrations
+* animations
+* reusable components
+* design language
+
+Only modify what is necessary to implement the requirements below.
+
+==================================================
+1. MAIN PURPOSE
+==================================================
+
+The Remotion output must be an EDITABLE BASE VIDEO.
+
+It is NOT the final social-media video.
+
+Think of Remotion as the first production layer.
+
+I will take the rendered video into CapCut Pro and do the final editing myself.
+
+Remotion should create the visual foundation:
+
+* Marketing hook
+* Typography
+* Animated backgrounds
+* Illustrations
+* Visual storytelling
+* Narration-based scenes
+* Image compositions
+* Hotel information
+* Basic transitions
+* Basic animations
+* Professional visual hierarchy
+
+CapCut Pro will be used later for:
+
+* Final voice/narration synchronization
+* Cutting and extending scenes
+* Additional video overlays
+* Additional image overlays
+* Logo placement
+* Captions/subtitles
+* Extra effects
+* Stickers
+* Final transitions
+* Final social-media formatting
+* Final polishing
+
+Therefore, do NOT try to create everything inside Remotion.
+
+The goal is a strong, attractive and flexible BASE VIDEO.
+
+==================================================
+2. SOURCE OF TRUTH — UMRAH.JSON
+==================================================
+
+There is an existing file:
+
+projects/umrah/umrah.json
+
+This file contains the information for the current Umrah campaign.
+
+READ AND UNDERSTAND umrah.json BEFORE GENERATING THE VIDEO.
+
+Use the information from umrah.json to understand:
+
+* Umrah package details
+* Dates
+* Duration
+* Prices
+* Installment/payment information
+* Hotels
+* Hotel names
+* Hotel locations
+* Destinations
+* Visits
+* Ziyarat
+* Included services
+* Other important package information
+
+Do NOT invent prices, dates, hotel information or package details.
+
+The JSON data is the factual source of truth.
+
+Use it together with the narration/script to determine what should appear visually.
+
+If the narration talks about a hotel, find the corresponding hotel information in umrah.json.
+
+If the narration talks about price or installments, use the correct information from umrah.json.
+
+If the narration talks about dates, use the dates from umrah.json.
+
+==================================================
+3. PROJECT WORKSPACE
+==================================================
+
+Use this workspace:
+
+projects/
+└── umrah/
+    ├── images/
+    ├── videos/
+    └── umrah.json
+
+images/ contains the visual assets I provide.
+
+videos/ contains videos I provide.
+
+umrah.json contains the factual campaign information.
+
+Do NOT create separate folders for every:
+
+* date
+* hotel
+* package
+* destination
+
+This is one reusable working workspace for the current Umrah campaign.
+
+==================================================
+4. MARKETING CREATIVITY
+==================================================
+
+Do not simply transform the JSON information into plain text on screen.
+
+You are expected to add a PROFESSIONAL MARKETING TOUCH.
+
+Use the information from umrah.json and the narration as the factual foundation, then make the presentation more:
+
+* attractive
+* persuasive
+* emotional
+* modern
+* memorable
+* visually engaging
+
+Think like a professional travel-marketing designer.
+
+You may improve:
+
+* headline wording
+* visual hierarchy
+* emphasis
+* scene transitions
+* animation ideas
+* marketing phrases
+* visual storytelling
+* information presentation
+
+However:
+
+NEVER invent factual information.
+
+Marketing creativity should improve HOW the information is presented, not change WHAT the information says.
+
+==================================================
+5. MARKETING HOOK / INTRO
+==================================================
+
+The INTRO is one of the most important parts of the video.
+
+It must immediately capture attention.
+
+The campaign is:
+
+عمرة الخريف
+
+One of the strongest selling points is:
+
+التقسيط
+
+The installment option is a NEW and important offer from Al Tawba.
+
+Therefore, the hook should communicate this very early.
+
+The hook should strongly highlight ideas such as:
+
+"عمرة الخريف"
+
+and:
+
+"بالتقسيط"
+
+Create a short, powerful marketing headline rather than a boring informational sentence.
+
+Possible creative direction:
+
+"عمرة الخريف… أقرب ليك!"
+
+followed by:
+
+"وبالتقسيط، تخليها أسهل."
+
+OR:
+
+"تحلم بالعمرة؟"
+
+followed by:
+
+"هالخريف… عمرة بالتقسيط."
+
+OR another stronger professional Arabic/Tunisian marketing formulation.
+
+Do not blindly copy these examples.
+
+Use your marketing judgment to create the strongest natural wording based on the actual campaign information in umrah.json.
+
+The hook should feel like a real advertisement.
+
+==================================================
+6. HOOK VISUALS
+==================================================
+
+Do NOT make the hook just text on a static background.
+
+Create an attractive animated opening.
+
+Possible visual direction:
+
+* Elegant Kaaba illustration
+* Makkah atmosphere
+* Animated Umrah imagery
+* Cinematic background
+* Subtle camera movement
+* Parallax
+* Gentle zoom
+* Elegant particles/light movement
+* Smooth transitions
+
+The visual should feel premium and modern.
+
+Do NOT make it childish or overly cartoonish.
+
+If the project contains an appropriate image/video, use it.
+
+If I provide a reference image or short reference video for the hook, use it as visual inspiration and adapt its:
+
+* composition
+* movement
+* atmosphere
+* timing
+* visual idea
+
+to the existing project design.
+
+Do not blindly copy the reference.
+
+==================================================
+7. MEDIA + NARRATION
+==================================================
+
+The visual content must follow the meaning of the narration.
+
+Do not display random images.
+
+Examples:
+
+Narration talks about Madinah
+→ show appropriate Madinah visuals.
+
+Narration talks about Makkah
+→ show appropriate Makkah visuals.
+
+Narration talks about hotels
+→ show the relevant hotel information from umrah.json and available hotel images.
+
+Narration talks about landmarks/Ziyarat
+→ show the relevant images from projects/umrah/images/.
+
+Narration talks about price/installments
+→ create a visually strong marketing presentation of the correct information from umrah.json.
+
+The visual story should follow the narration naturally.
+
+==================================================
+8. IMAGES
+==================================================
+
+Use images from:
+
+projects/umrah/images/
+
+I will manually import the images there.
+
+Use the provided images whenever they correspond to the narration.
+
+Do not unnecessarily replace provided images with unrelated generated visuals.
+
+If an important visual is missing, an appropriate illustrated/generated visual may be used when useful.
+
+==================================================
+9. LANDMARKS / ZIYARAT
+==================================================
+
+When the narration talks about landmarks, Ziyarat, religious places or visits:
+
+Use the relevant images from:
+
+projects/umrah/images/
+
+Support up to FIVE images in the same section.
+
+Example:
+
+[ IMAGE 1 ] [ IMAGE 2 ] [ IMAGE 3 ]
+
+[ IMAGE 4 ] [ IMAGE 5 ]
+
+Use an elegant composition.
+
+The five images should remain visible long enough to be understood.
+
+Do not rapidly replace them.
+
+The scene should provide a strong visual base that I can later continue editing in CapCut Pro.
+
+==================================================
+10. HOTEL SECTIONS
+==================================================
+
+When the narration talks about hotels:
+
+Use the hotel information from umrah.json.
+
+Show important hotel information near the TOP.
+
+For example:
+
+HOTEL NAME
+Location
+Relevant hotel information
+
+Do NOT put the main hotel information in the center.
+
+Keep the CENTER and LOWER areas relatively free.
+
+I will later add hotel videos and overlays manually in CapCut Pro.
+
+Therefore the hotel scene must provide:
+
+* Hotel information at the top
+* Clean visual hierarchy
+* Free space for future overlays
+* Generous duration
+
+==================================================
+11. VIDEOS
+==================================================
+
+Videos imported into:
+
+projects/umrah/videos/
+
+can be used when they match the narration.
+
+However, do NOT try to create every final video overlay inside Remotion.
+
+I will add additional videos later in CapCut Pro.
+
+==================================================
+12. LOGO
+==================================================
+
+Do NOT automatically place the agency logo throughout the video.
+
+Do NOT permanently place it in the center.
+
+Do NOT add it to every scene.
+
+I will add and control the logo manually later in CapCut Pro.
+
+Therefore, keep the main logo OUT of the base video unless explicitly required by the existing project.
+
+==================================================
+13. CAPTIONS
+==================================================
+
+Do NOT create the final social-media captions/subtitles.
+
+I will add them manually in CapCut Pro.
+
+Keep the base video visually clean.
+
+==================================================
+14. TIMING
+==================================================
+
+The base video should be slightly LONGER and more generous than the final social-media edit.
+
+This is intentional.
+
+It is easy to shorten scenes in CapCut.
+
+It is harder to extend scenes that are already too short.
+
+Therefore:
+
+* Do not rush.
+* Do not use unnecessarily short scenes.
+* Give important visuals enough time.
+* Give marketing headlines enough reading time.
+* Give hotel sections generous duration.
+* Give landmark/image sections generous duration.
+* Give the hook enough time.
+* Give the outro enough time.
+
+A slightly longer base video is preferred.
+
+==================================================
+15. NARRATION FLEXIBILITY
+==================================================
+
+The final voice recording may be different from the initial timing.
+
+My speaking speed may change.
+
+Therefore, do NOT tightly compress the video around a short fixed duration.
+
+Create scenes that can easily be:
+
+* shortened
+* extended
+* cut
+* adjusted
+* synchronized
+
+later in CapCut Pro.
+
+==================================================
+16. TEXT POSITIONING
+==================================================
+
+Important titles and information should generally be positioned in the TOP / UPPER area.
+
+Main visual media can occupy the CENTER / LOWER area.
+
+Avoid putting important text in the center when that area may later be used for video overlays.
+
+Especially for hotels:
+
+HOTEL INFORMATION → TOP
+
+VIDEO OVERLAY SPACE → CENTER / LOWER
+
+==================================================
+17. ANIMATION
+==================================================
+
+Preserve the existing animation language.
+
+Use smooth, elegant and modern animations for:
+
+* Marketing headlines
+* Hook typography
+* Background movement
+* Images
+* Illustrations
+* Transitions
+
+Do not make animations excessively fast.
+
+Text must remain readable.
+
+==================================================
+18. OUTRO
+==================================================
+
+Do NOT automatically add the agency logo, phone numbers, social icons or captions to the base video unless explicitly required.
+
+I will add these manually in CapCut Pro.
+
+The outro should instead provide a clean, attractive final visual section with enough duration for me to add:
+
+* Agency logo
+* Agency name
+* Two phone numbers
+* TikTok
+* Facebook
+* Instagram if needed
+* Final CTA
+
+==================================================
+19. DO NOT OVERBUILD
+==================================================
+
+Keep the implementation simple.
+
+Do NOT create unnecessary:
+
+* configuration systems
+* media-management architecture
+* folders
+* abstractions
+* separate structures for every hotel/date/package
+
+Focus on generating the actual video.
+
+==================================================
+20. FINAL CREATIVE PRINCIPLE
+==================================================
+
+Use three sources together:
+
+1. umrah.json
+   → factual campaign information
+2. projects/umrah/images/ and projects/umrah/videos/
+   → visual assets
+3. Narration/script
+   → storytelling and timing
+
+Then add your own PROFESSIONAL MARKETING CREATIVITY.
+
+The result should not feel like a JSON-to-video conversion.
+
+It should feel like a professionally designed Umrah advertisement.
+
+However, it must remain an EDITABLE BASE VIDEO.
+
+REMOTION
+
+Marketing creativity
++
+Hook
++
+Animated visuals
++
+Typography
++
+Narration-based storytelling
++
+Provided images/videos
++
+Hotel information
++
+Landmark compositions
++
+Comfortable timing
+
+THEN:
+
+CAPCUT PRO
+
+Final recording synchronization
++
+Cutting
++
+Extending
++
+Video overlays
++
+Additional images
++
+Logo
++
+Captions
++
+Effects
++
+Final social-media formatting
+
+The Remotion output must therefore be a strong professional foundation that gives me maximum flexibility for the final edit.
+
+Generate video as editable by user, not final social media video.
