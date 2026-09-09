@@ -1,0 +1,18 @@
+{
+  "media": {
+    "talkingHead": "talking-head.mp4",
+    "hotelCutaway": "hotels.mp4",
+    "outroLogo": "logo-cropped.png",
+    "audio": "script.mp4"
+  },
+  "timing": {
+    "scriptAudioDurationSeconds": 46.5,
+    "talkingHeadDurationSeconds": 32.66668934240363,
+    "outroDurationSeconds": 1.5
+  },
+  "cutaways": [
+    { "fromSeconds": 4, "durationSeconds": 3, "hotelClipStartSeconds": 0 },
+    { "fromSeconds": 14, "durationSeconds": 4, "hotelClipStartSeconds": 14 },
+    { "fromSeconds": 24, "durationSeconds": 4, "hotelClipStartSeconds": 44 }
+  ]
+}

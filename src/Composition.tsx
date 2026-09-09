@@ -1,6 +1,10 @@
 import { Composition } from "remotion";
-import { AgencyPromo, FPS, TOTAL_DURATION_IN_FRAMES } from "./AgencyPromo";
-import { UmrahReel, UMRAH_FPS, UMRAH_TOTAL_DURATION_IN_FRAMES } from "./UmrahReel";
+import { AgencyPromo, FPS, TOTAL_DURATION_IN_FRAMES } from "./templates/hotel/AgencyPromo";
+import {
+  UmrahReel,
+  UMRAH_FPS,
+  UMRAH_TOTAL_DURATION_IN_FRAMES,
+} from "./templates/umrah/UmrahReel";
 
 export const MyComposition = () => {
   return (

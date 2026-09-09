@@ -4,12 +4,11 @@ import {
   Img,
   interpolate,
   spring,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { BRAND } from "./umrahBrand";
-import { arabicFontFamily } from "./fonts";
+import { BRAND } from "../../shared/brand";
+import { arabicFontFamily } from "../../shared/fonts";
 import {
   IconBook,
   IconCrescentMosque,
@@ -19,7 +18,9 @@ import {
   IconPlane,
   IconStar,
   IconWalk,
-} from "./umrahIcons";
+} from "../../shared/icons";
+import { projectMedia } from "../../shared/utils/projectMedia";
+import { useUmrahContent } from "./content";
 
 // ---------- shared building blocks ----------
 
@@ -51,6 +52,7 @@ export const SceneBackground: React.FC<{
   children: React.ReactNode;
   showLogo?: boolean;
 }> = ({ children, showLogo = true }) => {
+  const content = useUmrahContent();
   const frame = useCurrentFrame();
   const drift = interpolate(frame, [0, 260], [1, 1.045], {
     extrapolateRight: "clamp",
@@ -126,7 +128,7 @@ export const SceneBackground: React.FC<{
           }}
         >
           <Img
-            src={staticFile("logo-transparent.png")}
+            src={projectMedia("umrah", "images", content.media.logo)}
             style={{ width: 108 }}
           />
         </div>
@@ -195,8 +197,9 @@ const Chip: React.FC<{
 // ---------- Scene 1: the hook ----------
 
 export const SceneHook: React.FC = () => {
+  const content = useUmrahContent();
   const frame = useCurrentFrame();
-  const beats = ["تعبتِ من البحث؟", "عمرة مريحة ومنظمة؟", "بسعر مناسب؟"];
+  const beats = content.hook;
   const beatLen = 46;
 
   return (
@@ -249,6 +252,7 @@ export const SceneHook: React.FC = () => {
 // ---------- Scene 2: brand reveal ----------
 
 export const SceneReveal: React.FC = () => {
+  const content = useUmrahContent();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const logoP = spring({ frame, fps, config: { damping: 14, mass: 0.7 } });
@@ -262,11 +266,11 @@ export const SceneReveal: React.FC = () => {
             opacity: logoP,
           }}
         >
-          <Img src={staticFile("logo-transparent.png")} style={{ width: 300 }} />
+          <Img src={projectMedia("umrah", "images", content.media.logo)} style={{ width: 300 }} />
         </div>
         <FadeUp delay={16} style={{ marginTop: 34, textAlign: "center" }}>
           <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
-            الحل عندنا
+            {content.reveal}
           </div>
           <div style={{ marginTop: 16 }}>
             <GoldDivider width={100} delay={20} />
@@ -280,14 +284,15 @@ export const SceneReveal: React.FC = () => {
 // ---------- Scene 3: 15 days ----------
 
 export const SceneDays: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const numP = spring({ frame, fps, config: { damping: 12, mass: 0.8 } });
 
-  const chips = [
-    { icon: <IconLantern size={30} />, label: "راحة" },
-    { icon: <IconDome size={30} />, label: "عبادة وروحانيات" },
-    { icon: <IconGuide size={30} />, label: "مرافقة ومرشدين" },
+  const icons = [
+    <IconLantern size={30} />,
+    <IconDome size={30} />,
+    <IconGuide size={30} />,
   ];
 
   return (
@@ -317,10 +322,10 @@ export const SceneDays: React.FC = () => {
               textShadow: "0 10px 30px rgba(212,175,55,0.25)",
             }}
           >
-            15
+            {content.days.number}
           </span>
           <span style={{ fontSize: 54, fontWeight: 700, color: BRAND.navy }}>
-            يوم
+            {content.days.label}
           </span>
         </div>
 
@@ -331,8 +336,8 @@ export const SceneDays: React.FC = () => {
         </FadeUp>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          {chips.map((c, i) => (
-            <Chip key={i} icon={c.icon} label={c.label} delay={20 + i * 8} />
+          {content.days.benefits.map((label, i) => (
+            <Chip key={label} icon={icons[i]} label={label} delay={20 + i * 8} />
           ))}
         </div>
       </AbsoluteFill>
@@ -357,6 +362,7 @@ const quadraticPoint = (
 };
 
 export const SceneFlight: React.FC = () => {
+  const content = useUmrahContent();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P0 = { x: 190, y: 210 };
@@ -379,7 +385,7 @@ export const SceneFlight: React.FC = () => {
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <FadeUp delay={0} style={{ marginBottom: 18 }}>
           <div style={{ fontSize: 44, fontWeight: 800, color: BRAND.navy }}>
-            طيران مباشر
+            {content.flight.title}
           </div>
         </FadeUp>
 
@@ -404,7 +410,7 @@ export const SceneFlight: React.FC = () => {
             fontWeight={700}
             fill={BRAND.navy}
           >
-            تونس
+            {content.flight.from}
           </text>
           <text
             x={P2.x}
@@ -415,7 +421,7 @@ export const SceneFlight: React.FC = () => {
             fontWeight={700}
             fill={BRAND.navy}
           >
-            جدة
+            {content.flight.to}
           </text>
           <g transform={`translate(${x} ${y}) rotate(${angle})`}>
             <g transform="scale(1.6)" color={BRAND.gold}>
@@ -442,7 +448,7 @@ export const SceneFlight: React.FC = () => {
               background: "rgba(255,255,255,0.7)",
             }}
           >
-            عبر الخطوط السعودية
+            {content.flight.details}
           </div>
         </div>
       </AbsoluteFill>
@@ -453,6 +459,7 @@ export const SceneFlight: React.FC = () => {
 // ---------- Scene 5: price ----------
 
 export const ScenePrice: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const p = spring({ frame, fps, config: { damping: 11, mass: 0.9 } });
@@ -462,7 +469,7 @@ export const ScenePrice: React.FC = () => {
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <FadeUp delay={0} style={{ marginBottom: 26 }}>
           <div style={{ fontSize: 38, fontWeight: 700, color: BRAND.navy }}>
-            كل هذا بسعر
+            {content.price.title}
           </div>
         </FadeUp>
 
@@ -481,16 +488,16 @@ export const ScenePrice: React.FC = () => {
           }}
         >
           <span style={{ fontSize: 190, fontWeight: 900, color: BRAND.gold, lineHeight: 1 }}>
-            4350
+            {content.price.amount}
           </span>
           <span style={{ fontSize: 46, fontWeight: 700, color: BRAND.navy }}>
-            دينار
+            {content.price.currency}
           </span>
         </div>
 
         <FadeUp delay={18} style={{ marginTop: 26 }}>
           <div style={{ fontSize: 26, fontWeight: 600, color: BRAND.charcoal }}>
-            فقط
+            {content.price.suffix}
           </div>
         </FadeUp>
       </AbsoluteFill>
@@ -533,6 +540,7 @@ const KaabaMark: React.FC<{ size?: number }> = ({ size = 190 }) => (
 );
 
 export const SceneMakkah: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
@@ -546,21 +554,21 @@ export const SceneMakkah: React.FC = () => {
 
         <FadeUp delay={12} style={{ marginTop: 30, textAlign: "center" }}>
           <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
-            مكة المكرمة
+            {content.makkah.city}
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.gold, marginTop: 8 }}>
-            فندق إنفينيتي
+            {content.makkah.hotel}
           </div>
         </FadeUp>
 
         <div style={{ display: "flex", gap: 16, marginTop: 30 }}>
-          <Chip icon={<IconStar size={26} />} label="5 نجوم" delay={26} />
-          <Chip icon={<IconWalk size={26} />} label="5 دقائق سيرًا" delay={32} />
+          <Chip icon={<IconStar size={26} />} label={content.makkah.rating} delay={26} />
+          <Chip icon={<IconWalk size={26} />} label={content.makkah.walkingDistance} delay={32} />
         </div>
 
         <FadeUp delay={40} style={{ marginTop: 20 }}>
           <div style={{ fontSize: 24, color: BRAND.charcoal, fontWeight: 600 }}>
-            شارع الجياد
+            {content.makkah.address}
           </div>
         </FadeUp>
       </AbsoluteFill>
@@ -592,6 +600,7 @@ const DomeMark: React.FC<{ size?: number }> = ({ size = 190 }) => (
 );
 
 export const SceneMadinah: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
@@ -605,18 +614,18 @@ export const SceneMadinah: React.FC = () => {
 
         <FadeUp delay={12} style={{ marginTop: 30, textAlign: "center" }}>
           <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
-            المدينة المنورة
+            {content.madinah.city}
           </div>
           <div style={{ fontSize: 32, fontWeight: 700, color: BRAND.gold, marginTop: 8 }}>
-            قصر الأنصار الجديد
+            {content.madinah.hotel}
           </div>
           <div style={{ fontSize: 26, fontWeight: 600, color: BRAND.charcoal, marginTop: 4 }}>
-            جولدن توليب
+            {content.madinah.brand}
           </div>
         </FadeUp>
 
         <div style={{ marginTop: 30 }}>
-          <Chip icon={<IconWalk size={26} />} label="2 دقيقة سيرًا" delay={30} />
+          <Chip icon={<IconWalk size={26} />} label={content.madinah.walkingDistance} delay={30} />
         </div>
       </AbsoluteFill>
     </SceneBackground>
@@ -626,11 +635,12 @@ export const SceneMadinah: React.FC = () => {
 // ---------- Scene 8: landmarks ----------
 
 export const SceneLandmarks: React.FC = () => {
-  const items = [
-    { icon: <IconLantern size={26} />, label: "الروضة الشريفة" },
-    { icon: <IconCrescentMosque size={26} />, label: "مسجد قباء" },
-    { icon: <IconCrescentMosque size={26} />, label: "مسجد الغمامة" },
-    { icon: <IconBook size={26} />, label: "مجمع الملك فهد لطباعة المصحف" },
+  const content = useUmrahContent();
+  const icons = [
+    <IconLantern size={26} />,
+    <IconCrescentMosque size={26} />,
+    <IconCrescentMosque size={26} />,
+    <IconBook size={26} />,
   ];
 
   return (
@@ -638,7 +648,7 @@ export const SceneLandmarks: React.FC = () => {
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <FadeUp delay={0} style={{ marginBottom: 34, textAlign: "center" }}>
           <div style={{ fontSize: 42, fontWeight: 800, color: BRAND.navy }}>
-            أهم المزارات
+            {content.landmarks.title}
           </div>
           <div style={{ marginTop: 14 }}>
             <GoldDivider width={130} delay={4} />
@@ -653,8 +663,8 @@ export const SceneLandmarks: React.FC = () => {
             width: 880,
           }}
         >
-          {items.map((it, i) => (
-            <Chip key={i} icon={it.icon} label={it.label} delay={14 + i * 8} />
+          {content.landmarks.items.map((label, i) => (
+            <Chip key={label} icon={icons[i]} label={label} delay={14 + i * 8} />
           ))}
         </div>
       </AbsoluteFill>
@@ -665,6 +675,7 @@ export const SceneLandmarks: React.FC = () => {
 // ---------- Scene 9: guidance / reassurance ----------
 
 export const SceneGuidance: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
@@ -691,16 +702,16 @@ export const SceneGuidance: React.FC = () => {
 
         <FadeUp delay={14} style={{ marginTop: 30, textAlign: "center" }}>
           <div style={{ fontSize: 42, fontWeight: 800, color: BRAND.navy }}>
-            نصائح وإرشادات دينية
+            {content.guidance.title}
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.navy, marginTop: 6 }}>
-            طوال الرحلة
+            {content.guidance.subtitle}
           </div>
         </FadeUp>
 
         <FadeUp delay={26} style={{ marginTop: 20 }}>
           <div style={{ fontSize: 28, fontWeight: 600, color: BRAND.gold, letterSpacing: 1 }}>
-            راحة وطمأنينة
+            {content.guidance.details}
           </div>
         </FadeUp>
       </AbsoluteFill>
@@ -711,6 +722,7 @@ export const SceneGuidance: React.FC = () => {
 // ---------- Scene 10: closing ----------
 
 export const SceneClosing: React.FC = () => {
+  const content = useUmrahContent();
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const p = spring({ frame, fps, config: { damping: 14, mass: 0.8 } });
@@ -725,14 +737,14 @@ export const SceneClosing: React.FC = () => {
             textAlign: "center",
           }}
         >
-          <Img src={staticFile("logo-transparent.png")} style={{ width: 280 }} />
+          <Img src={projectMedia("umrah", "images", content.media.logo)} style={{ width: 280 }} />
         </div>
         <FadeUp delay={16} style={{ marginTop: 26, textAlign: "center" }}>
           <div style={{ marginBottom: 16 }}>
             <GoldDivider width={110} delay={16} />
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.navy }}>
-            من تونس إلى مكة والمدينة
+            {content.closing}
           </div>
         </FadeUp>
       </AbsoluteFill>

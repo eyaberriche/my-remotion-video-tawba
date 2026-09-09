@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Sequence, continueRender, delayRender } from "remotion";
-import { waitForFonts } from "./fonts";
+import projectContent from "../../../projects/umrah/umrah.json";
+import { waitForFonts } from "../../shared/fonts";
+import { UmrahContentContext } from "./content";
 import {
   SceneHook,
   SceneReveal,
@@ -12,7 +14,10 @@ import {
   SceneLandmarks,
   SceneGuidance,
   SceneClosing,
-} from "./umrahScenes";
+} from "./scenes";
+import type { UmrahContent } from "./content";
+
+const content = projectContent as UmrahContent;
 
 export const UMRAH_FPS = 30;
 const s = (seconds: number) => Math.round(seconds * UMRAH_FPS);
@@ -47,16 +52,18 @@ export const UmrahReel: React.FC = () => {
   let from = 0;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#FFFFFF" }}>
-      {UMRAH_SCENES.map(({ key, duration, Component }) => {
-        const seqFrom = from;
-        from += duration;
-        return (
-          <Sequence key={key} from={seqFrom} durationInFrames={duration}>
-            <Component />
-          </Sequence>
-        );
-      })}
-    </AbsoluteFill>
+    <UmrahContentContext.Provider value={content}>
+      <AbsoluteFill style={{ backgroundColor: "#FFFFFF" }}>
+        {UMRAH_SCENES.map(({ key, duration, Component }) => {
+          const seqFrom = from;
+          from += duration;
+          return (
+            <Sequence key={key} from={seqFrom} durationInFrames={duration}>
+              <Component />
+            </Sequence>
+          );
+        })}
+      </AbsoluteFill>
+    </UmrahContentContext.Provider>
   );
 };

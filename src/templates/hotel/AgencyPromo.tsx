@@ -5,16 +5,17 @@ import {
   OffthreadVideo,
   Sequence,
   interpolate,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { HOTEL_CUTAWAYS } from "./hotelCutaways";
+import hotelProject from "../../../projects/hotel/hotel.json";
+import { projectMedia } from "../../shared/utils/projectMedia";
+import type { HotelCutaway } from "./hotelCutaways";
 
 export const FPS = 30;
-export const SCRIPT_AUDIO_DURATION_SECONDS = 46.5;
-export const TALKING_HEAD_DURATION_SECONDS = 32.66668934240363;
-export const OUTRO_DURATION_SECONDS = 1.5;
+export const SCRIPT_AUDIO_DURATION_SECONDS = hotelProject.timing.scriptAudioDurationSeconds;
+export const TALKING_HEAD_DURATION_SECONDS = hotelProject.timing.talkingHeadDurationSeconds;
+export const OUTRO_DURATION_SECONDS = hotelProject.timing.outroDurationSeconds;
 
 export const MAIN_DURATION_IN_FRAMES = Math.round(
   TALKING_HEAD_DURATION_SECONDS * FPS,
@@ -27,6 +28,11 @@ export const TOTAL_DURATION_IN_FRAMES =
 
 const AUDIO_PLAYBACK_RATE =
   SCRIPT_AUDIO_DURATION_SECONDS / TALKING_HEAD_DURATION_SECONDS;
+const HOTEL_CUTAWAYS: HotelCutaway[] = hotelProject.cutaways;
+const HOTEL_VIDEO = projectMedia("hotel", "videos", hotelProject.media.hotelCutaway);
+const TALKING_HEAD_VIDEO = projectMedia("hotel", "videos", hotelProject.media.talkingHead);
+const AUDIO_FILE = projectMedia("hotel", "videos", hotelProject.media.audio);
+const OUTRO_LOGO = projectMedia("hotel", "images", hotelProject.media.outroLogo);
 
 const CoverVideo: React.FC<{ src: string; startFrom?: number; muted?: boolean }> = ({
   src,
@@ -48,7 +54,7 @@ const CoverVideo: React.FC<{ src: string; startFrom?: number; muted?: boolean }>
   </AbsoluteFill>
 );
 
-// oldvid/hotels.mp4 has its own logo + captions burned into the pixels.
+// The hotel cutaway source has its own logo + captions burned into the pixels.
 // There is no clean source to fall back on, so instead of cropping (which
 // would zoom in hard on an already-low-res 296x640 clip) we blur just the
 // two bands where the burned-in logo/captions actually sit. Both bands are
@@ -69,7 +75,7 @@ const REDACT_MASK = [
 ].join(", ");
 
 const RedactedHotelVideo: React.FC<{ startFrom?: number }> = ({ startFrom }) => {
-  const src = staticFile("oldvid/hotels.mp4");
+  const src = HOTEL_VIDEO;
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -156,7 +162,7 @@ const Outro: React.FC = () => {
       }}
     >
       <Img
-        src={staticFile("oldvid/logo-cropped.png")}
+        src={OUTRO_LOGO}
         style={{ width: "70%", transform: `scale(${scale})` }}
       />
     </AbsoluteFill>
@@ -166,11 +172,11 @@ const Outro: React.FC = () => {
 export const AgencyPromo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Sequence from={0} durationInFrames={MAIN_DURATION_IN_FRAMES}>
-        <CoverVideo src={staticFile("me/45b49a2a-46a7-4d0a-8a13-44452c447242.mp4")} muted />
+      <Sequence durationInFrames={MAIN_DURATION_IN_FRAMES}>
+        <CoverVideo src={TALKING_HEAD_VIDEO} muted />
         <HotelCutawayLayer />
         <Audio
-          src={staticFile("script/script.mp4")}
+          src={AUDIO_FILE}
           playbackRate={AUDIO_PLAYBACK_RATE}
           preservePitch
         />
