@@ -1,0 +1,41 @@
+==================================================
+AL-TAWBA TRAVEL & TOURS - BRAND COLORS
+==================================================
+
+PRIMARY COLORS:
+- Brand Gold:    #D4AF37  (RGB: 212, 175, 55)
+- Deep Navy:     #1B3A5C  (RGB: 27, 58, 92)
+- Elegant White: #FFFFFF  (RGB: 255, 255, 255)
+
+SECONDARY COLORS:
+- Soft Teal:     #5CBDBF  (RGB: 92, 189, 191)
+- Warm Sand:     #E8D4B8  (RGB: 232, 212, 184)
+- Charcoal Gray: #333333  (RGB: 51, 51, 51)
+
+ACCENT COLORS:
+- Success Green: #27AE60  (RGB: 39, 174, 96)
+- Warning Orange:#E67E22  (RGB: 230, 126, 34)
+- Error Red:     #E74C3C  (RGB: 231, 76, 60)
+
+GRADIENTS:
+- Primary: #1B3A5C → #D4AF37 (Navy to Gold, left to right)
+- Secondary: #5CBDBF → #E8D4B8 (Teal to Sand, top to bottom)
+
+==================================================
+TYPOGRAPHY:
+==================================================
+- Primary Font: Poppins
+- Fallback: Arial, sans-serif
+- Bold Weight: 700
+- Semi-Bold Weight: 600
+- Regular Weight: 400
+
+H1: Poppins Bold 48px, #1B3A5C
+H2: Poppins Bold 36px, #1B3A5C
+H3: Poppins Semi-bold 28px, #1B3A5C
+H4: Poppins Semi-bold 20px, #1B3A5C
+Body: Poppins Regular 16px, #333333
+
+==================================================
+LAST UPDATED: September 7, 2026
+==================================================
