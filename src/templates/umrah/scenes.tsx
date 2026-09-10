@@ -10,15 +10,19 @@ import {
 import { BRAND } from "../../shared/brand";
 import { arabicFontFamily } from "../../shared/fonts";
 import {
-  IconBook,
   IconCrescentMosque,
   IconDome,
   IconGuide,
+  IconFacebook,
+  IconInstagram,
   IconLantern,
   IconPlane,
+  IconPhone,
   IconStar,
+  IconTikTok,
   IconWalk,
 } from "../../shared/icons";
+import social from "../../assets/social.json";
 import { projectMedia } from "../../shared/utils/projectMedia";
 import { useUmrahContent } from "./content";
 
@@ -50,15 +54,11 @@ export const FadeUp: React.FC<{
 
 export const SceneBackground: React.FC<{
   children: React.ReactNode;
-  showLogo?: boolean;
-}> = ({ children, showLogo = true }) => {
-  const content = useUmrahContent();
+}> = ({ children }) => {
   const frame = useCurrentFrame();
   const drift = interpolate(frame, [0, 260], [1, 1.045], {
     extrapolateRight: "clamp",
   });
-  const logoP = spring({ frame, fps: 30, config: { damping: 200 }, durationInFrames: 16 });
-
   return (
     <AbsoluteFill
       style={{
@@ -117,27 +117,30 @@ export const SceneBackground: React.FC<{
         }}
       />
 
-      {showLogo && (
-        <div
-          style={{
-            position: "absolute",
-            top: 56,
-            left: "50%",
-            transform: `translateX(-50%) scale(${interpolate(logoP, [0, 1], [0.85, 1])})`,
-            opacity: logoP,
-          }}
-        >
-          <Img
-            src={projectMedia("umrah", "images", content.media.logo)}
-            style={{ width: 108 }}
-          />
-        </div>
-      )}
-
       {children}
     </AbsoluteFill>
   );
 };
+
+const CampaignHeader: React.FC<{ title: string; subtitle?: string }> = ({ title, subtitle }) => (
+  <div style={{ position: "absolute", top: 74, left: 72, right: 72, textAlign: "right", zIndex: 2 }}>
+    <div style={{ color: BRAND.gold, fontSize: 24, fontWeight: 700 }}>{title}</div>
+    {subtitle && <div style={{ color: BRAND.navy, fontSize: 42, fontWeight: 800, marginTop: 4 }}>{subtitle}</div>}
+    <GoldDivider width={110} delay={4} />
+  </div>
+);
+
+const MediaPhoto: React.FC<{ src: string; style?: React.CSSProperties }> = ({ src, style }) => (
+  <Img
+    src={projectMedia("umrah", "images", src)}
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      ...style,
+    }}
+  />
+);
 
 export const GoldDivider: React.FC<{ width?: number; delay?: number }> = ({
   width = 120,
@@ -199,51 +202,101 @@ const Chip: React.FC<{
 export const SceneHook: React.FC = () => {
   const content = useUmrahContent();
   const frame = useCurrentFrame();
-  const beats = content.hook;
-  const beatLen = 46;
+  const imageScale = interpolate(frame, [0, 180], [1, 1.08], { extrapolateRight: "clamp" });
+  const headlineP = spring({ frame, fps: 30, config: { damping: 9, mass: 0.55 }, durationInFrames: 24 });
+  const offerP = spring({ frame: frame - 12, fps: 30, config: { damping: 200 }, durationInFrames: 20 });
+  const imageIndex = Math.min(Math.floor(frame / 90), content.media.images.length - 1);
+  const nextImageIndex = Math.min(imageIndex + 1, content.media.images.length - 1);
+  const imageFade = imageIndex === nextImageIndex
+    ? 0
+    : interpolate(frame % 90, [66, 89], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const headlineGlow = interpolate(frame, [0, 8, 24], [0, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <SceneBackground>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        {beats.map((text, i) => {
-          const start = i * beatLen;
-          const local = frame - start;
-          const opacity = interpolate(
-            local,
-            [0, 10, beatLen - 12, beatLen],
-            [0, 1, 1, 0],
-            { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-          );
-          const translateY = interpolate(local, [0, 10], [18, 0], {
-            extrapolateRight: "clamp",
-          });
-          return (
+      <AbsoluteFill>
+        <AbsoluteFill style={{ transform: `scale(${imageScale})`, opacity: 0.72 * (1 - imageFade) }}>
+          <MediaPhoto src={content.media.images[imageIndex]} />
+        </AbsoluteFill>
+        {imageIndex !== nextImageIndex && (
+          <AbsoluteFill style={{ transform: `scale(${imageScale})`, opacity: 0.72 * imageFade }}>
+            <MediaPhoto src={content.media.images[nextImageIndex]} />
+          </AbsoluteFill>
+        )}
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 44%, rgba(27,58,92,0.7) 100%)" }} />
+        <CampaignHeader title={content.campaign.title} subtitle={content.campaign.installment} />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingTop: 180 }}>
+          <div
+            style={{
+              opacity: headlineP,
+              transform: `translateY(${interpolate(headlineP, [0, 1], [70, 0])}px) scale(${interpolate(headlineP, [0, 1], [0.45, 1])}) rotate(${interpolate(headlineP, [0, 1], [-7, 0])}deg)`,
+              textAlign: "left",
+              direction: "rtl",
+              position: "relative",
+            }}
+          >
             <div
-              key={i}
               style={{
                 position: "absolute",
-                opacity,
-                transform: `translateY(${translateY}px)`,
-                textAlign: "center",
-                padding: "0 90px",
+                top: "50%",
+                left: "50%",
+                width: 520,
+                height: 260,
+                transform: "translate(-50%, -50%)",
+                borderRadius: "50%",
+                background: `radial-gradient(circle, rgba(212,175,55,${0.32 * headlineGlow}) 0%, transparent 70%)`,
+                pointerEvents: "none",
+                zIndex: 0,
+              }}
+            />
+            <div style={{ position: "relative", zIndex: 1, color: BRAND.navy, fontSize: 88, fontWeight: 900, lineHeight: 1.15 }}>
+              {content.hookMarketing.headline}
+            </div>
+            <div
+              style={{
+                marginTop: 18,
+                color: BRAND.gold,
+                fontSize: 58,
+                fontWeight: 800,
+                opacity: offerP,
+                transform: `translateY(${interpolate(offerP, [0, 1], [16, 0])}px)`,
               }}
             >
-              <div
-                style={{
-                  fontSize: 62,
-                  fontWeight: 800,
-                  color: BRAND.navy,
-                  lineHeight: 1.35,
-                }}
-              >
-                {text}
-              </div>
-              <div style={{ marginTop: 22 }}>
-                <GoldDivider width={140} delay={start + 6} />
-              </div>
+              {content.hookMarketing.subheadline}
             </div>
-          );
-        })}
+            <GoldDivider width={180} delay={16} />
+          </div>
+
+          <div style={{ display: "flex", gap: 18, marginTop: 110, direction: "rtl" }}>
+            {[
+              <IconPlane key="plane" size={34} color={BRAND.gold} />,
+              <IconDome key="dome" size={34} color={BRAND.gold} />,
+              <IconGuide key="guide" size={34} color={BRAND.gold} />,
+            ].map((icon, index) => (
+              <FadeUp key={index} delay={34 + index * 8} distance={16}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    padding: "14px 22px",
+                    background: "rgba(255,255,255,0.82)",
+                    border: "1px solid rgba(212,175,55,0.55)",
+                    color: BRAND.navy,
+                    fontSize: 26,
+                    fontWeight: 700,
+                  }}
+                >
+                  {icon}
+                  {content.hookMarketing.supportingLabels[index]}
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+        </AbsoluteFill>
       </AbsoluteFill>
     </SceneBackground>
   );
@@ -255,18 +308,18 @@ export const SceneReveal: React.FC = () => {
   const content = useUmrahContent();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const logoP = spring({ frame, fps, config: { damping: 14, mass: 0.7 } });
+  const p = spring({ frame, fps, config: { damping: 14, mass: 0.7 } });
 
   return (
-    <SceneBackground showLogo={false}>
+    <SceneBackground>
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <div
           style={{
-            transform: `scale(${interpolate(logoP, [0, 1], [0.7, 1])})`,
-            opacity: logoP,
+            transform: `scale(${interpolate(p, [0, 1], [0.7, 1])})`,
+            opacity: p,
           }}
         >
-          <Img src={projectMedia("umrah", "images", content.media.logo)} style={{ width: 300 }} />
+          <IconCrescentMosque size={180} color={BRAND.navy} strokeWidth={1.2} />
         </div>
         <FadeUp delay={16} style={{ marginTop: 34, textAlign: "center" }}>
           <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
@@ -466,7 +519,7 @@ export const ScenePrice: React.FC = () => {
 
   return (
     <SceneBackground>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingTop: 160 }}>
         <FadeUp delay={0} style={{ marginBottom: 26 }}>
           <div style={{ fontSize: 38, fontWeight: 700, color: BRAND.navy }}>
             {content.price.title}
@@ -500,77 +553,79 @@ export const ScenePrice: React.FC = () => {
             {content.price.suffix}
           </div>
         </FadeUp>
+        <FadeUp delay={28} style={{ marginTop: 30 }}>
+          <div style={{ fontSize: 34, fontWeight: 800, color: BRAND.navy }}>{content.campaign.installment}</div>
+        </FadeUp>
       </AbsoluteFill>
     </SceneBackground>
   );
 };
 
-// ---------- Scene 6: Makkah / Infinity hotel ----------
+// ---------- Scene 6: available departure dates ----------
 
-const KaabaMark: React.FC<{ size?: number }> = ({ size = 190 }) => (
-  <div style={{ position: "relative", width: size, height: size * 1.02 }}>
-    <div
-      style={{
-        position: "absolute",
-        inset: 0,
-        background: `linear-gradient(160deg, ${BRAND.navy}, ${BRAND.navyDeep})`,
-        borderRadius: 12,
-        boxShadow: "0 22px 50px rgba(27,58,92,0.3)",
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        left: 10,
-        right: 10,
-        top: size * 0.17,
-        height: size * 0.1,
-        background: `linear-gradient(90deg, ${BRAND.gold}, ${BRAND.goldLight}, ${BRAND.gold})`,
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        inset: 8,
-        border: "1px solid rgba(212,175,55,0.4)",
-        borderRadius: 8,
-      }}
-    />
-  </div>
-);
-
-export const SceneMakkah: React.FC = () => {
+export const SceneDates: React.FC = () => {
   const content = useUmrahContent();
-  const { fps } = useVideoConfig();
-  const frame = useCurrentFrame();
-  const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
 
   return (
     <SceneBackground>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div style={{ opacity: p, transform: `translateY(${interpolate(p, [0, 1], [20, 0])}px)` }}>
-          <KaabaMark />
-        </div>
-
-        <FadeUp delay={12} style={{ marginTop: 30, textAlign: "center" }}>
-          <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
-            {content.makkah.city}
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "flex-end", padding: "180px 86px 120px" }}>
+        <FadeUp delay={0} style={{ textAlign: "right", direction: "rtl", width: "100%" }}>
+          <div style={{ fontSize: 44, fontWeight: 800, color: BRAND.navy }}>
+            {content.dates.title}
           </div>
-          <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.gold, marginTop: 8 }}>
-            {content.makkah.hotel}
+          <div style={{ marginTop: 14, fontSize: 32, fontWeight: 700, color: BRAND.gold }}>
+            {content.dates.airline}
           </div>
-        </FadeUp>
-
-        <div style={{ display: "flex", gap: 16, marginTop: 30 }}>
-          <Chip icon={<IconStar size={26} />} label={content.makkah.rating} delay={26} />
-          <Chip icon={<IconWalk size={26} />} label={content.makkah.walkingDistance} delay={32} />
-        </div>
-
-        <FadeUp delay={40} style={{ marginTop: 20 }}>
-          <div style={{ fontSize: 24, color: BRAND.charcoal, fontWeight: 600 }}>
-            {content.makkah.address}
+          <div style={{ marginTop: 22 }}>
+            <GoldDivider width={150} delay={6} />
           </div>
         </FadeUp>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end", marginTop: 34, direction: "rtl" }}>
+          {content.dates.departures.map((date, index) => (
+            <FadeUp key={date} delay={14 + index * 8} distance={18}>
+              <div
+                style={{
+                  minWidth: 360,
+                  padding: "18px 28px",
+                  borderRight: `5px solid ${BRAND.gold}`,
+                  background: "rgba(255,255,255,0.72)",
+                  boxShadow: "0 10px 28px rgba(27,58,92,0.08)",
+                  color: BRAND.navy,
+                  fontSize: 34,
+                  fontWeight: 700,
+                  textAlign: "right",
+                  direction: "rtl",
+                }}
+              >
+                <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{date}</span>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+      </AbsoluteFill>
+    </SceneBackground>
+  );
+};
+
+// ---------- Scene 7: Makkah / Infinity hotel ----------
+
+export const SceneMakkah: React.FC = () => {
+  const content = useUmrahContent();
+
+  return (
+    <SceneBackground>
+      <CampaignHeader title={content.makkah.city} subtitle={content.makkah.hotel} />
+      <AbsoluteFill style={{ alignItems: "center" }}>
+        <div style={{ position: "absolute", top: 270, display: "flex", alignItems: "center", gap: 16 }}>
+          <Chip icon={<IconStar size={26} />} label={content.makkah.rating} delay={10} />
+          <Chip icon={<IconWalk size={26} />} label={content.makkah.walkingDistance} delay={16} />
+          <FadeUp delay={24}>
+            <div style={{ fontSize: 24, color: BRAND.charcoal, fontWeight: 600 }}>
+              {content.makkah.address}
+            </div>
+          </FadeUp>
+        </div>
       </AbsoluteFill>
     </SceneBackground>
   );
@@ -578,54 +633,20 @@ export const SceneMakkah: React.FC = () => {
 
 // ---------- Scene 7: Madinah / Qasr Al Ansar ----------
 
-const DomeMark: React.FC<{ size?: number }> = ({ size = 190 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
-    <path d="M50 6c17 10 25 27 25 45H25c0-18 8-35 25-45z" fill={BRAND.navy} />
-    <circle cx="50" cy="8" r="3" fill={BRAND.gold} />
-    <rect x="25" y="51" width="50" height="8" fill={BRAND.gold} opacity={0.9} />
-    <rect x="29" y="59" width="42" height="33" fill={BRAND.navyDeep} />
-    <path
-      d="M29 59h42"
-      stroke={BRAND.gold}
-      strokeWidth={1}
-      opacity={0.5}
-    />
-    <path
-      d="M44 92V74a6 6 0 0112 0v18"
-      stroke={BRAND.gold}
-      strokeWidth={1.4}
-      opacity={0.7}
-    />
-  </svg>
-);
-
 export const SceneMadinah: React.FC = () => {
   const content = useUmrahContent();
-  const { fps } = useVideoConfig();
-  const frame = useCurrentFrame();
-  const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
 
   return (
     <SceneBackground>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div style={{ opacity: p, transform: `translateY(${interpolate(p, [0, 1], [20, 0])}px)` }}>
-          <DomeMark />
-        </div>
-
-        <FadeUp delay={12} style={{ marginTop: 30, textAlign: "center" }}>
-          <div style={{ fontSize: 46, fontWeight: 800, color: BRAND.navy }}>
-            {content.madinah.city}
-          </div>
-          <div style={{ fontSize: 32, fontWeight: 700, color: BRAND.gold, marginTop: 8 }}>
-            {content.madinah.hotel}
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 600, color: BRAND.charcoal, marginTop: 4 }}>
-            {content.madinah.brand}
-          </div>
-        </FadeUp>
-
-        <div style={{ marginTop: 30 }}>
-          <Chip icon={<IconWalk size={26} />} label={content.madinah.walkingDistance} delay={30} />
+      <CampaignHeader title={content.madinah.city} subtitle={content.madinah.hotel} />
+      <AbsoluteFill style={{ alignItems: "center" }}>
+        <div style={{ position: "absolute", top: 270, display: "flex", alignItems: "center", gap: 20 }}>
+          <FadeUp delay={10}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: BRAND.gold }}>
+              {content.madinah.brand}
+            </div>
+          </FadeUp>
+          <Chip icon={<IconWalk size={26} />} label={content.madinah.walkingDistance} delay={16} />
         </div>
       </AbsoluteFill>
     </SceneBackground>
@@ -636,17 +657,11 @@ export const SceneMadinah: React.FC = () => {
 
 export const SceneLandmarks: React.FC = () => {
   const content = useUmrahContent();
-  const icons = [
-    <IconLantern size={26} />,
-    <IconCrescentMosque size={26} />,
-    <IconCrescentMosque size={26} />,
-    <IconBook size={26} />,
-  ];
 
   return (
     <SceneBackground>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <FadeUp delay={0} style={{ marginBottom: 34, textAlign: "center" }}>
+      <AbsoluteFill style={{ alignItems: "center", padding: "150px 72px 100px" }}>
+        <FadeUp delay={0} style={{ textAlign: "right", direction: "rtl", width: "100%" }}>
           <div style={{ fontSize: 42, fontWeight: 800, color: BRAND.navy }}>
             {content.landmarks.title}
           </div>
@@ -655,16 +670,42 @@ export const SceneLandmarks: React.FC = () => {
           </div>
         </FadeUp>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 18,
-            width: 880,
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", marginTop: 26, direction: "rtl" }}>
           {content.landmarks.items.map((label, i) => (
-            <Chip key={label} icon={icons[i]} label={label} delay={14 + i * 8} />
+            <FadeUp key={label} delay={10 + i * 7} distance={14}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 16,
+                  padding: "12px 22px",
+                  borderRight: `4px solid ${BRAND.gold}`,
+                  color: BRAND.navy,
+                  fontSize: 30,
+                  fontWeight: 700,
+                  textAlign: "right",
+                }}
+              >
+                <span style={{ color: BRAND.gold, fontSize: 22 }}>{String(i + 1).padStart(2, "0")}</span>
+                <span>{label}</span>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, width: "100%", marginTop: 70, transform: "translateY(40px)" }}>
+          {content.media.images.map((image, i) => (
+            <FadeUp key={image} delay={38 + i * 7} distance={18}>
+              <div
+                style={{
+                  height: 430,
+                  overflow: "hidden",
+                  boxShadow: "0 14px 30px rgba(27,58,92,0.14)",
+                }}
+              >
+                <MediaPhoto src={image} />
+              </div>
+            </FadeUp>
           ))}
         </div>
       </AbsoluteFill>
@@ -672,7 +713,46 @@ export const SceneLandmarks: React.FC = () => {
   );
 };
 
-// ---------- Scene 9: guidance / reassurance ----------
+// ---------- Scene 9: traveller reviews ----------
+
+export const SceneReviewsIntro: React.FC = () => {
+  const content = useUmrahContent();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
+
+  return (
+    <SceneBackground>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", direction: "rtl" }}>
+        <div style={{ opacity: p, transform: `scale(${interpolate(p, [0, 1], [0.82, 1])})`, textAlign: "center" }}>
+          <div style={{ fontSize: 56, fontWeight: 800, color: BRAND.navy }}>
+            {content.reviews.title}
+          </div>
+          <div style={{ marginTop: 24 }}>
+            <GoldDivider width={170} delay={8} />
+          </div>
+        </div>
+      </AbsoluteFill>
+    </SceneBackground>
+  );
+};
+
+export const SceneReviews: React.FC = () => {
+  const content = useUmrahContent();
+
+  return (
+    <SceneBackground>
+      <div style={{ position: "absolute", top: 76, right: 72, textAlign: "right", direction: "rtl" }}>
+        <div style={{ color: BRAND.navy, fontSize: 38, fontWeight: 800 }}>
+          {content.reviews.title}
+        </div>
+        <GoldDivider width={130} delay={4} />
+      </div>
+    </SceneBackground>
+  );
+};
+
+// ---------- Scene 11: guidance / reassurance ----------
 
 export const SceneGuidance: React.FC = () => {
   const content = useUmrahContent();
@@ -723,28 +803,48 @@ export const SceneGuidance: React.FC = () => {
 
 export const SceneClosing: React.FC = () => {
   const content = useUmrahContent();
-  const { fps } = useVideoConfig();
-  const frame = useCurrentFrame();
-  const p = spring({ frame, fps, config: { damping: 14, mass: 0.8 } });
 
   return (
-    <SceneBackground showLogo={false}>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div
-          style={{
-            transform: `scale(${interpolate(p, [0, 1], [0.75, 1])})`,
-            opacity: p,
-            textAlign: "center",
-          }}
-        >
-          <Img src={projectMedia("umrah", "images", content.media.logo)} style={{ width: 280 }} />
-        </div>
-        <FadeUp delay={16} style={{ marginTop: 26, textAlign: "center" }}>
+    <SceneBackground>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "220px 100px 120px" }}>
+        <FadeUp delay={0} style={{ textAlign: "center" }}>
           <div style={{ marginBottom: 16 }}>
             <GoldDivider width={110} delay={16} />
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.navy }}>
             {content.closing}
+          </div>
+        </FadeUp>
+        <FadeUp delay={28} style={{ marginTop: 34, width: "100%", transform: "translateY(70px)" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+              alignItems: "flex-start",
+              direction: "ltr",
+              textAlign: "center",
+              color: BRAND.navy,
+              fontSize: 46,
+              fontWeight: 800,
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 18, direction: "ltr" }}>
+              <IconPhone size={44} color={BRAND.gold} />
+              <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{social.phoneNumbers.join("  |  ")}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, direction: "ltr" }}>
+              <IconFacebook size={44} color={BRAND.gold} />
+              <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{social.facebook}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, direction: "ltr" }}>
+              <IconInstagram size={44} color={BRAND.gold} />
+              <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{social.instagram}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, direction: "ltr" }}>
+              <IconTikTok size={44} color={BRAND.gold} />
+              <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{social.tiktok}</span>
+            </div>
           </div>
         </FadeUp>
       </AbsoluteFill>

@@ -72,6 +72,37 @@ export const IconWalk = (props: IconProps) =>
     </>,
   );
 
+export const IconPhone = (props: IconProps) =>
+  base(
+    props,
+    <path d="M7.2 4.2l2.1 3.9-1.6 1.7c1 2.1 2.6 3.7 4.7 4.7l1.7-1.6 3.9 2.1-.7 3.1c-.2.8-1 1.3-1.8 1.2C9.1 18.6 5.4 14.9 4.7 8.5c-.1-.8.4-1.6 1.2-1.8z" />,
+  );
+
+export const IconFacebook = (props: IconProps) =>
+  base(
+    props,
+    <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.7-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4V10H8v3h2.5v8" />,
+  );
+
+export const IconInstagram = (props: IconProps) =>
+  base(
+    props,
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.7" r="0.8" fill={props.color ?? "currentColor"} stroke="none" />
+    </>,
+  );
+
+export const IconTikTok = (props: IconProps) =>
+  base(
+    props,
+    <>
+      <path d="M14 4v10.2a3.8 3.8 0 11-3-3.7" />
+      <path d="M14 4c.5 2.1 1.8 3.4 4 3.8" />
+    </>,
+  );
+
 export const IconBook = (props: IconProps) =>
   base(
     props,
