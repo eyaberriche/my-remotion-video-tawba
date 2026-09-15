@@ -1,4 +1,16 @@
 {
   "media": { "images": [], "videos": [] },
-  "text": { "title": "", "subtitle": "" }
+  "title": "دليل العمرة للمبتدئين",
+  "subtitle": "خطوات مختصرة، واضحة، وسهلة التذكّر",
+  "introDurationSeconds": 6,
+  "steps": [
+    { "key": "ihram", "title": "الإحرام", "shortText": "نية العمرة ولباس الإحرام", "visual": "ihram", "durationSeconds": 8 },
+    { "key": "talbiyah", "title": "التلبية", "shortText": "نبدأ الرحلة بذكر الله", "visual": "talbiyah", "durationSeconds": 8 },
+    { "key": "tawaf", "title": "الطواف حول الكعبة", "shortText": "7 أشواط كاملة عكس اتجاه عقارب الساعة", "visual": "tawaf", "durationSeconds": 12 },
+    { "key": "maqam", "title": "مقام إبراهيم", "shortText": "2 ركعات بعد الطواف", "visual": "maqam", "durationSeconds": 8 },
+    { "key": "zamzam", "title": "ماء زمزم", "shortText": "نشرب ونسأل الله من فضله", "visual": "zamzam", "durationSeconds": 8 },
+    { "key": "sai", "title": "السعي بين الصفا والمروة", "shortText": "7 أشواط بين الصفا والمروة", "visual": "sai", "durationSeconds": 12 },
+    { "key": "hair", "title": "الحلق أو التقصير", "shortText": "نختم العمرة بالحلق أو التقصير", "visual": "hair", "durationSeconds": 8 }
+  ],
+  "cta": { "title": "تعلّم عمرتك خطوة بخطوة", "subtitle": "مع التوبة للسياحة والأسفار" }
 }
