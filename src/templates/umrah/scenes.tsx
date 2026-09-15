@@ -227,7 +227,7 @@ export const SceneHook: React.FC = () => {
           </AbsoluteFill>
         )}
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 44%, rgba(27,58,92,0.7) 100%)" }} />
-        <CampaignHeader title={content.campaign.title} subtitle={content.campaign.installment} />
+        <CampaignHeader title={content.campaign.title} />
         <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingTop: 180 }}>
           <div
             style={{
@@ -258,7 +258,7 @@ export const SceneHook: React.FC = () => {
             <div
               style={{
                 marginTop: 18,
-                color: BRAND.gold,
+                color: "#9A7200",
                 fontSize: 58,
                 fontWeight: 800,
                 opacity: offerP,
@@ -553,9 +553,6 @@ export const ScenePrice: React.FC = () => {
             {content.price.suffix}
           </div>
         </FadeUp>
-        <FadeUp delay={28} style={{ marginTop: 30 }}>
-          <div style={{ fontSize: 34, fontWeight: 800, color: BRAND.navy }}>{content.campaign.installment}</div>
-        </FadeUp>
       </AbsoluteFill>
     </SceneBackground>
   );
@@ -582,23 +579,30 @@ export const SceneDates: React.FC = () => {
         </FadeUp>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end", marginTop: 34, direction: "rtl" }}>
-          {content.dates.departures.map((date, index) => (
+          {content.dates.departures.map(({ date, price }, index) => (
             <FadeUp key={date} delay={14 + index * 8} distance={18}>
-              <div
-                style={{
-                  minWidth: 360,
-                  padding: "18px 28px",
-                  borderRight: `5px solid ${BRAND.gold}`,
-                  background: "rgba(255,255,255,0.72)",
-                  boxShadow: "0 10px 28px rgba(27,58,92,0.08)",
-                  color: BRAND.navy,
-                  fontSize: 34,
-                  fontWeight: 700,
-                  textAlign: "right",
-                  direction: "rtl",
-                }}
-              >
-                <span style={{ direction: "ltr", unicodeBidi: "plaintext" }}>{date}</span>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
+                <div
+                  style={{
+                    minWidth: 360,
+                    padding: "18px 28px",
+                    borderRight: `5px solid ${BRAND.gold}`,
+                    background: "rgba(255,255,255,0.72)",
+                    boxShadow: "0 10px 28px rgba(27,58,92,0.08)",
+                    color: BRAND.navy,
+                    fontSize: 34,
+                    fontWeight: 700,
+                    textAlign: "right",
+                    direction: "rtl",
+                  }}
+                >
+                  <span style={{ direction: "rtl", unicodeBidi: "plaintext" }}>{date}</span>
+                </div>
+                {price && (
+                  <div style={{ color: "#9A7200", fontSize: 28, fontWeight: 800, paddingRight: 28 }}>
+                    {price}
+                  </div>
+                )}
               </div>
             </FadeUp>
           ))}

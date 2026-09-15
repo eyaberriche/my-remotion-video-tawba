@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 
 export type UmrahContent = {
   media: { images: string[] };
-  campaign: { title: string; installment: string };
+  campaign: { title: string };
   hook: string[];
   hookDurationSeconds: number;
   voiceoverScript: string;
@@ -11,7 +11,7 @@ export type UmrahContent = {
   days: { number: string; label: string; benefits: string[] };
   flight: { title: string; from: string; to: string; details: string };
   price: { title: string; amount: string; currency: string; suffix: string };
-  dates: { title: string; airline: string; departures: string[] };
+  dates: { title: string; airline: string; departures: { date: string; price?: string }[] };
   makkah: {
     city: string;
     hotel: string;
